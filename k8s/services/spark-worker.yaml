@@ -1,3 +1,4 @@
+# Creare il Secret gemini-api-key con la chiave GOOGLE_API_KEY nel namespace del deployment.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -27,6 +28,11 @@ spec:
         args:
           - "spark://spark-master-svc:7077"
         env:
+            - name: GOOGLE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gemini-api-key
+                  key: GOOGLE_API_KEY
             - name: SPARK_WORKER_CORES
               value: "1"
             - name: SPARK_WORKER_MEMORY

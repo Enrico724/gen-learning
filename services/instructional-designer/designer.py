@@ -123,7 +123,7 @@ def gen_book_structure(enriched_prompt: str = None) -> str:
     raise ValueError("enriched_prompt must be provided")
   
   client = genai.Client(
-    api_key=os.environ.get("GEMINI_API_KEY"),
+    api_key=os.environ.get("GOOGLE_API_KEY"),
   )
 
   model = "gemini-2.5-flash-lite"

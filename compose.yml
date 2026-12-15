@@ -46,9 +46,9 @@ services:
     container_name: prompt-enricher
     environment:
       - MOCKED_GEN=${MOCKED_GEN}
-      - KAFKA_VERSION=${KAFKA_VERSION}
+      - SPARK_KAFKA_CONNECTOR_VERSION=${SPARK_KAFKA_CONNECTOR_VERSION}
       - KAFKA_BOOTSTRAP_SERVERS=broker:29092
-      - GOOGLE_GENAI_API_KEY=${GOOGLE_GENAI_API_KEY}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
     volumes:
       - ./services/prompt-enricher:/app
       - checkpoints:/opt/spark/checkpoints
@@ -65,9 +65,9 @@ services:
     container_name: instructional-designer
     environment:
       - MOCKED_GEN=${MOCKED_GEN}
-      - KAFKA_VERSION=${KAFKA_VERSION}
+      - SPARK_KAFKA_CONNECTOR_VERSION=${SPARK_KAFKA_CONNECTOR_VERSION}
       - KAFKA_BOOTSTRAP_SERVERS=broker:29092
-      - GOOGLE_GENAI_API_KEY=${GOOGLE_GENAI_API_KEY}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
     volumes:
       - checkpoints:/opt/spark/checkpoints
     depends_on:
@@ -83,9 +83,9 @@ services:
     container_name: paragraph-enricher
     environment:
       - MOCKED_GEN=${MOCKED_GEN}
-      - KAFKA_VERSION=${KAFKA_VERSION}
+      - SPARK_KAFKA_CONNECTOR_VERSION=${SPARK_KAFKA_CONNECTOR_VERSION}
       - KAFKA_BOOTSTRAP_SERVERS=broker:29092
-      - GOOGLE_GENAI_API_KEY=${GOOGLE_GENAI_API_KEY}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
     volumes:
       - checkpoints:/opt/spark/checkpoints
     depends_on:
@@ -141,7 +141,7 @@ services:
 
   kafka:
     mem_limit: 1g
-    image: apache/kafka:${KAFKA_VERSION}
+    image: apache/kafka:${KAFKA_IMAGE_TAG}
     container_name: broker
     environment:
       KAFKA_NODE_ID: 1
