@@ -12,9 +12,9 @@ RUN pip3 install --no-cache-dir -r requirements.txt
 
 COPY . /app
 
-CMD ["/opt/spark/bin/spark-submit", \
-     "--packages", "org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.0", \
-     "--master", "spark://spark-master:7077", \
-     "--conf", "spark.cores.max=1", \
-     "--conf", "spark.executor.cores=1", \
-     "/app/driver.py"]
+CMD exec /opt/spark/bin/spark-submit \
+    --packages "org.apache.spark:spark-sql-kafka-0-10_2.13:${SPARK_KAFKA_CONNECTOR_VERSION:-4.0.0}" \
+    --master spark://spark-master:7077 \
+    --conf spark.cores.max=1 \
+    --conf spark.executor.cores=1 \
+    /app/driver.py

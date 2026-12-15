@@ -3,11 +3,11 @@ import dotenv
 
 dotenv.load_dotenv()
 
-KAFKA_VERSION = os.getenv("KAFKA_VERSION")
+SPARK_KAFKA_CONNECTOR_VERSION = os.getenv("SPARK_KAFKA_CONNECTOR_VERSION")
 
 if __name__ == "__main__":
-    if not KAFKA_VERSION:
-        raise ValueError("La variabile d'ambiente KAFKA_VERSION non è impostata.")
+    if not SPARK_KAFKA_CONNECTOR_VERSION:
+        raise ValueError("La variabile d'ambiente SPARK_KAFKA_CONNECTOR_VERSION non è impostata.")
 
     dirpath = os.path.dirname(__file__)
-    os.system(f"spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:{KAFKA_VERSION} {dirpath}/driver.py")
+    os.system(f"spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:{SPARK_KAFKA_CONNECTOR_VERSION} {dirpath}/driver.py")

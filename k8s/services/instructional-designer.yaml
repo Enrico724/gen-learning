@@ -20,3 +20,10 @@ spec:
         env:
         - name: KAFKA_BOOTSTRAP_SERVERS
           value: kafka-cluster-kafka-bootstrap:9092
+        - name: SPARK_KAFKA_CONNECTOR_VERSION
+          value: "4.0.0"
+        - name: GOOGLE_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gemini-api-key
+              key: GOOGLE_API_KEY
